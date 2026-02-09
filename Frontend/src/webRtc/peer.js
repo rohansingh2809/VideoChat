@@ -16,19 +16,20 @@ export const initMedia=async()=>{
 };
 
 
-// const iceServers = {
-//   iceServers: [
-//     { urls: "stun:stun.l.google.com:19302" },
-//   ],
-// };
+const iceServers = {
+    iceServers : [{urls : "stun:stun.l.google.com:19320"}],
 
-// export const createPeerConnection = (socketId, onTrackCallback) => {
-//   const pc = new RTCPeerConnection(iceServers);
+};
 
-//   // Add local tracks
-//   localStream.getTracks().forEach(track => {
-//     pc.addTrack(track, localStream);
-//   });
+export const createPeerConnection =  (socketId, onTrackCallback) => {
+    const pc =new RTCPeerConnection(iceServers);
+
+    localStream.getTracks().forEach(track => {
+        pc.addTrack(track, localStream);
+    });
+}
+
+
 
 //   // Receive remote tracks
 //   pc.ontrack = (event) => {
